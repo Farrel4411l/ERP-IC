@@ -1,0 +1,169 @@
+<%- include('../partials/header') %>
+
+<div class="form-page-container">
+
+  <!-- Breadcrumb / Back Link -->
+  <div class="form-page-top">
+    <a class="form-back-link" href="/schedules">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Kembali ke daftar jadwal
+    </a>
+  </div>
+
+  <div class="modern-form-card">
+    <!-- Header -->
+    <div class="mfc-header">
+      <div class="mfc-header-left">
+        <div class="mfc-header-badge">
+          <% if (isEdit) { %>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          <% } else { %>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v3M16 3v3M12 13v4M10 15h4"/></svg>
+          <% } %>
+        </div>
+        <div>
+          <h2><%= isEdit ? 'Edit Jadwal Acara' : 'Tambah Jadwal Acara Baru' %></h2>
+          <p class="mfc-subtitle"><%= isEdit ? 'Perbarui rincian dan waktu pelaksanaan acara organisasi.' : 'Isi rincian kegiatan atau acara organisasi kampus di bawah ini.' %></p>
+        </div>
+      </div>
+    </div>
+
+    <% if (errors.length) { %>
+      <div class="alert alert-error" role="alert" style="margin: 20px 28px 0;">
+        <span>
+          <strong>Terdapat <%= errors.length %> kesalahan:</strong>
+          <ul style="margin-top:6px;"><% errors.forEach((e) => { %><li><%= e %></li><% }) %></ul>
+        </span>
+      </div>
+    <% } %>
+
+    <form method="post" action="<%= isEdit ? `/schedules/${schedule.id}/update` : '/schedules' %>">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <div class="mfc-body">
+
+        <!-- Column 1: Detail Acara -->
+        <div class="mfc-col mfc-col-main">
+          <div class="mfc-group-title">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Informasi Acara
+          </div>
+
+          <label class="field">
+            <span class="field-label">
+              Nama Acara <span class="field-required">*</span>
+            </span>
+            <input
+              type="text"
+              name="title"
+              value="<%= schedule.title %>"
+              maxlength="150"
+              required
+              autofocus
+              placeholder="Contoh: Rapat Kerja Divisi, Workshop UI/UX, Seminar..."
+              class="input-lg"
+            >
+          </label>
+
+          <label class="field">
+            <span class="field-label">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Lokasi / Tempat
+              <span class="field-optional">(opsional)</span>
+            </span>
+            <input
+              type="text"
+              name="location"
+              value="<%= schedule.location || '' %>"
+              maxlength="150"
+              placeholder="Contoh: Gedung Rektorat Lt. 2 / Ruang Rapat / Zoom Meeting"
+            >
+          </label>
+
+          <label class="field">
+            <span class="field-label">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+              Deskripsi &amp; Agenda Acara
+              <span class="field-optional">(opsional)</span>
+            </span>
+            <textarea
+              name="description"
+              rows="6"
+              maxlength="1000"
+              placeholder="Tuliskan keterangan agenda, ketentuan peserta, atau catatan penting lainnya mengenai acara ini..."
+            ><%= schedule.description || '' %></textarea>
+            <div class="field-footer">
+              <span class="hint">Maksimal 1000 karakter</span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Column 2: Waktu Pelaksanaan -->
+        <div class="mfc-col mfc-col-side">
+          <div class="mfc-group-title">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg>
+            Waktu Pelaksanaan
+          </div>
+
+          <div class="mfc-side-box">
+            <label class="field">
+              <span class="field-label">
+                Tanggal Acara <span class="field-required">*</span>
+              </span>
+              <input type="date" name="event_date" value="<%= schedule.event_date %>" required>
+            </label>
+
+            <div class="time-inputs-grid">
+              <label class="field">
+                <span class="field-label">
+                  Jam Mulai <span class="field-required">*</span>
+                </span>
+                <input type="time" name="event_time" value="<%= schedule.event_time ? f.fmtTime(schedule.event_time) : '' %>" required>
+              </label>
+
+              <label class="field">
+                <span class="field-label">
+                  Jam Selesai
+                  <span class="field-optional">(opsional)</span>
+                </span>
+                <input type="time" name="end_time" value="<%= schedule.end_time ? f.fmtTime(schedule.end_time) : '' %>">
+              </label>
+            </div>
+
+            <div class="time-note">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>Jika jam selesai tidak diisi, jadwal otomatis berformat <strong>"Jam Mulai – Selesai"</strong>.</span>
+            </div>
+          </div>
+
+          <div class="mfc-tip-box">
+            <strong>Status Acara Otomatis</strong>
+            <p>Jadwal akan otomatis berstatus <em>Hari Ini</em>, <em>Akan Datang</em>, atau <em>Selesai</em> sesuai tanggal acara secara realtime.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Actions Footer -->
+      <div class="mfc-actions">
+        <a class="btn btn-ghost" href="/schedules">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Batal
+        </a>
+        <button class="btn btn-primary" type="submit">
+          <% if (isEdit) { %>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Simpan Perubahan
+          <% } else { %>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Simpan Jadwal Acara
+          <% } %>
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+</div>
+
+<%- include('../partials/footer') %>

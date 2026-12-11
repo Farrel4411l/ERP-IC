@@ -1,0 +1,313 @@
+/* ==========================================================================
+   Form Styles (Inputs, Modern Form Cards, 2-Column Form Layouts)
+   ========================================================================== */
+
+/* ── Standard Fields ── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.field > span,
+.field-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.field-required {
+  color: var(--danger);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.field-optional {
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--text);
+  background: #ffffff;
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(93, 135, 255, 0.15);
+}
+
+.field select:disabled {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.field textarea {
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.input-lg {
+  font-size: 14.5px !important;
+  padding: 12px 14px !important;
+}
+
+.hint {
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.field-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+/* ── Input Group (Password Toggle) ── */
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-group input {
+  padding-right: 96px;
+}
+
+.input-addon {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  bottom: 4px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: var(--primary-light);
+  color: var(--primary);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.input-addon:hover {
+  background: #dbe6fe;
+}
+
+/* ── Modern Form Cards (Full-width, 2-Column) ── */
+.form-page-container {
+  width: 100%;
+}
+
+.form-page-top {
+  margin-bottom: 18px;
+}
+
+.form-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-2);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+.form-back-link:hover {
+  color: var(--primary);
+}
+
+.modern-form-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  width: 100%;
+  box-shadow: var(--shadow);
+}
+
+.mfc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 28px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-subtle);
+}
+
+.mfc-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.mfc-header-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-md);
+  background: var(--primary-light);
+  color: var(--primary);
+  flex-shrink: 0;
+  border: 1px solid var(--primary-border);
+}
+
+.mfc-header h2 {
+  font-size: 18px;
+  margin-bottom: 2px;
+  color: var(--text);
+}
+
+.mfc-subtitle {
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.mfc-body {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 28px;
+  padding: 28px;
+}
+
+.mfc-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mfc-group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--primary);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mfc-side-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.time-inputs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.time-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-2);
+  line-height: 1.45;
+  background: #ffffff;
+  padding: 10px 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--line);
+}
+.time-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--primary);
+}
+
+.mfc-tip-box {
+  background: var(--primary-light);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+.mfc-tip-box strong {
+  display: block;
+  color: var(--primary);
+  margin-bottom: 4px;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.mfc-tip-box p {
+  font-size: 12.5px;
+  color: var(--text-2);
+  margin: 0;
+}
+
+.role-desc-card {
+  padding: 11px 13px;
+  border-radius: var(--radius-xs);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.role-desc-head {
+  margin-bottom: 5px;
+}
+.role-desc-card p {
+  color: var(--text-2);
+  margin: 0;
+}
+
+.mfc-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 18px 28px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-subtle);
+}
+
+@media (max-width: 900px) {
+  .mfc-body {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px 16px;
+  }
+  .time-inputs-grid {
+    grid-template-columns: 1fr;
+  }
+  .mfc-actions {
+    padding: 16px;
+  }
+}

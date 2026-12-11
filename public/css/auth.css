@@ -1,0 +1,210 @@
+/* ==========================================================================
+   Authentication Page Styles (Login Page - Modernize Light Theme)
+   ========================================================================== */
+
+body.auth {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+/* ── Left Panel (Branding / Art) ── */
+.auth-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 48px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ecf2ff 0%, #f4f8ff 50%, #e1edfe 100%);
+  border-right: 1px solid var(--primary-border);
+}
+
+.auth-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(93, 135, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(93, 135, 255, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.auth-art::after {
+  content: '';
+  position: absolute;
+  top: -100px;
+  left: -80px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(93, 135, 255, 0.15) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.auth-art-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+  width: 100%;
+}
+
+.auth-org-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: #ffffff;
+  border: 1px solid var(--primary-border);
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 24px;
+  letter-spacing: 0.03em;
+  box-shadow: 0 2px 8px rgba(93, 135, 255, 0.12);
+}
+
+.auth-tagline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(28px, 3.2vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+.auth-tagline span {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.auth-subtitle {
+  color: var(--text-2);
+  font-size: 15px;
+  margin-bottom: 38px;
+  line-height: 1.6;
+}
+
+.auth-stats {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.auth-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 18px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  min-width: 110px;
+  box-shadow: var(--shadow-sm);
+}
+
+.auth-stat-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--primary);
+  line-height: 1.1;
+}
+
+.auth-stat-label {
+  font-size: 12px;
+  color: var(--text-3);
+  font-weight: 500;
+}
+
+.leaf-stack {
+  position: relative;
+  display: flex;
+  gap: 16px;
+}
+.leaf-stack .leaf {
+  width: 90px;
+  box-shadow: 0 8px 24px rgba(42, 53, 71, 0.1);
+  border: 1px solid var(--line);
+}
+.leaf-stack .leaf-month {
+  font-size: 12px;
+  padding: 5px 0 3px;
+}
+.leaf-stack .leaf-day {
+  font-size: 36px;
+  padding: 8px 0 12px;
+}
+.leaf-1 { transform: rotate(-5deg); }
+.leaf-2 { transform: translateY(14px); }
+.leaf-3 { transform: rotate(5deg); }
+
+/* ── Right Panel (Login Form) ── */
+.auth-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+  background: #ffffff;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.brand-login {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.login-logo-card {
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+}
+
+.login-logo {
+  max-width: 180px;
+  max-height: 70px;
+  width: auto;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.auth-card-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 20px 0;
+}
+
+.auth-card h1 {
+  font-size: 24px;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.auth-card .auth-card-sub {
+  color: var(--text-2);
+  font-size: 13.5px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 900px) {
+  body.auth {
+    grid-template-columns: 1fr;
+  }
+  .auth-art {
+    display: none;
+  }
+  .auth-panel {
+    padding: 36px 20px;
+  }
+}

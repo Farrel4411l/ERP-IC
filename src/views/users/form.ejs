@@ -1,0 +1,227 @@
+<%- include('../partials/header') %>
+
+<div class="form-page-container">
+
+  <!-- Breadcrumb / Back Link -->
+  <div class="form-page-top">
+    <a class="form-back-link" href="/users">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Kembali ke daftar pengguna
+    </a>
+  </div>
+
+  <div class="modern-form-card">
+    <div class="mfc-header">
+      <div class="mfc-header-left">
+        <div class="mfc-header-badge">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div>
+          <h2><%= isEdit ? 'Ubah Data Pengguna' : 'Tambah Pengguna Baru' %></h2>
+          <p class="mfc-subtitle"><%= isEdit ? 'Perbarui informasi akun, hak akses role, atau ubah password.' : 'Daftarkan admin baru untuk mengelola aplikasi organisasi.' %></p>
+        </div>
+      </div>
+    </div>
+
+    <% if (errors.length) { %>
+      <div class="alert alert-error" role="alert" style="margin: 20px 28px 0;">
+        <span>
+          <strong>Terdapat <%= errors.length %> kesalahan:</strong>
+          <ul style="margin-top:6px;"><% errors.forEach((e) => { %><li><%= e %></li><% }) %></ul>
+        </span>
+      </div>
+    <% } %>
+
+    <% const editingSelf = isEdit && formUser.id === currentUser.id; %>
+
+    <form method="post" action="<%= isEdit ? `/users/${formUser.id}/update` : '/users' %>" autocomplete="off">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <div class="mfc-body">
+
+        <!-- Column 1: Informasi Kredensial Pengguna -->
+        <div class="mfc-col mfc-col-main">
+          <div class="mfc-group-title">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+            Informasi Akun
+          </div>
+
+          <label class="field">
+            <span class="field-label">
+              Nama Lengkap <span class="field-required">*</span>
+            </span>
+            <input
+              type="text"
+              name="name"
+              value="<%= formUser.name %>"
+              maxlength="100"
+              required
+              autofocus
+              placeholder="Contoh: Muhammad Raihan, Siti Nurhaliza..."
+              class="input-lg"
+            >
+          </label>
+
+          <label class="field">
+            <span class="field-label">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+              Jabatan
+              <span class="field-optional">(opsional)</span>
+            </span>
+            <input
+              type="text"
+              name="jabatan"
+              value="<%= formUser.jabatan || '' %>"
+              maxlength="100"
+              placeholder="Contoh: Ketua Divisi, Sekretaris, Bendahara..."
+            >
+            <div class="field-footer">
+              <span class="hint">Jabatan pengguna dalam divisi atau organisasi.</span>
+            </div>
+          </label>
+
+          <label class="field">
+            <span class="field-label">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
+              Username <span class="field-required">*</span>
+            </span>
+            <input
+              type="text"
+              name="username"
+              value="<%= formUser.username %>"
+              maxlength="30"
+              required
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="username (tanpa spasi)"
+            >
+            <div class="field-footer">
+              <span class="hint">3–30 karakter: huruf kecil, angka, titik, atau garis bawah.</span>
+            </div>
+          </label>
+
+          <label class="field">
+            <span class="field-label">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <%= isEdit ? 'Password Baru' : 'Password Masuk' %>
+              <% if (!isEdit) { %><span class="field-required">*</span><% } else { %><span class="field-optional">(opsional)</span><% } %>
+            </span>
+            <div class="input-group">
+              <input
+                type="password"
+                name="password"
+                id="password"
+                minlength="8"
+                <%= isEdit ? '' : 'required' %>
+                autocomplete="new-password"
+                placeholder="<%= isEdit ? 'Kosongkan jika tidak ingin diubah' : 'Minimal 8 karakter' %>"
+              >
+              <button type="button" class="input-addon" data-toggle-password="#password">Tampilkan</button>
+            </div>
+            <div class="field-footer">
+              <span class="hint"><%= isEdit ? 'Kosongkan jika tidak ingin mengganti password akun ini.' : 'Gunakan minimal 8 karakter kombinasi huruf dan angka.' %></span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Column 2: Hak Akses Role -->
+        <div class="mfc-col mfc-col-side">
+          <div class="mfc-group-title">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Hak Akses &amp; Peran
+          </div>
+
+          <div class="mfc-side-box">
+            <label class="field" style="margin-bottom:0;">
+              <span class="field-label">
+                Tingkatan Role <span class="field-required">*</span>
+              </span>
+              <select name="role" <%= editingSelf ? 'disabled' : '' %>>
+                <option value="admin" <%= formUser.role === 'admin' ? 'selected' : '' %>>Admin (Kelola Jadwal & Pengguna)</option>
+                <option value="acara" <%= formUser.role === 'acara' ? 'selected' : '' %>>Acara (Kelola Jadwal Acara)</option>
+                <option value="publidok" <%= formUser.role === 'publidok' ? 'selected' : '' %>>Publidok (Design Polling)</option>
+                <option value="perkap" <%= formUser.role === 'perkap' ? 'selected' : '' %>>Perkap (Perlengkapan)</option>
+                <option value="humas" <%= formUser.role === 'humas' ? 'selected' : '' %>>Humas (Hubungan Masyarakat)</option>
+                <option value="bendahara" <%= formUser.role === 'bendahara' ? 'selected' : '' %>>Bendahara (Keuangan)</option>
+                <option value="superadmin" <%= formUser.role === 'superadmin' ? 'selected' : '' %>>Superadmin (Akses Penuh)</option>
+              </select>
+              <% if (editingSelf) { %>
+                <input type="hidden" name="role" value="<%= formUser.role %>">
+                <span class="hint" style="color:var(--amber);margin-top:6px;">Role akun sendiri tidak dapat diubah demi keamanan sistem.</span>
+              <% } %>
+            </label>
+
+            <div class="role-desc-card">
+              <div class="role-desc-head">
+                <span class="badge badge-admin">Admin</span>
+              </div>
+              <p>Dapat membuat, mengedit, dan menghapus jadwal acara organisasi serta melihat daftar pengguna.</p>
+            </div>
+
+            <div class="role-desc-card">
+              <div class="role-desc-head">
+                <span class="badge badge-acara">Acara</span>
+              </div>
+              <p>Hanya dapat membuat, mengedit, dan menghapus jadwal acara. Tidak dapat melihat halaman pengguna.</p>
+            </div>
+
+            <div class="role-desc-card">
+              <div class="role-desc-head">
+                <span class="badge badge-publidok">Publidok</span>
+              </div>
+              <p>Dapat membuat dan membagikan link Canva design polling ke seluruh pengguna.</p>
+            </div>
+
+            <div class="role-desc-card">
+              <div class="role-desc-head">
+                <span class="badge badge-perkap">Perkap</span>
+              </div>
+              <p>Divisi Perlengkapan organisasi. Mengakses dashboard, jadwal acara, dan polling desain.</p>
+            </div>
+
+            <div class="role-desc-card">
+              <div class="role-desc-head">
+                <span class="badge badge-humas">Humas</span>
+              </div>
+              <p>Divisi Hubungan Masyarakat organisasi. Mengakses dashboard, jadwal acara, dan polling desain.</p>
+            </div>
+
+            <div class="role-desc-card">
+              <div class="role-desc-head">
+                <span class="badge badge-bendahara">Bendahara</span>
+              </div>
+              <p>Divisi Keuangan / Bendahara organisasi. Mengelola validasi kas anggota di panel Keuangan, serta mengakses dashboard, jadwal acara, dan polling desain.</p>
+            </div>
+
+            <div class="role-desc-card">
+              <div class="role-desc-head">
+                <span class="badge badge-superadmin">Superadmin</span>
+              </div>
+              <p>Akses administratif penuh: mengelola jadwal acara, menambah, mengedit, dan menghapus akun pengguna lain.</p>
+            </div>
+          </div>
+
+          <div class="mfc-tip-box">
+            <strong>Keamanan Akun</strong>
+            <p>Setelah akun disimpan, pengguna dapat langsung login menggunakan username dan password yang telah didaftarkan.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mfc-actions">
+        <a class="btn btn-ghost" href="/users">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Batal
+        </a>
+        <button class="btn btn-primary" type="submit">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          <%= isEdit ? 'Simpan Perubahan' : 'Simpan Pengguna Baru' %>
+        </button>
+      </div>
+    </form>
+  </div>
+
+</div>
+
+<%- include('../partials/footer') %>

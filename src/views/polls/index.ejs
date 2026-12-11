@@ -1,0 +1,142 @@
+<%- include('../partials/header') %>
+
+<div class="toolbar" style="margin-bottom: 24px;">
+  <div>
+    <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--text); margin-bottom: 4px;">Design Polling</h2>
+    <p style="font-size: 0.875rem; color: var(--text-2); margin: 0;">
+      Polling perbandingan desain dari divisi Publidok. Setiap anggota dapat memilih salah satu desain favorit.
+    </p>
+  </div>
+
+  <% if (canManagePolls) { %>
+    <a class="btn btn-primary" href="/polls/new">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Buat Polling Baru
+    </a>
+  <% } %>
+</div>
+
+<% if (!polls.length) { %>
+  <section class="panel">
+    <div class="empty">
+      <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-3);margin-bottom:12px;">
+        <path d="M12 20h9"/>
+        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+      </svg>
+      <p style="font-size:15px; font-weight:500;">Belum ada polling desain yang dibagikan.</p>
+      <% if (canManagePolls) { %>
+        <p style="font-size:13px; color:var(--text-2); margin-top:-6px; margin-bottom:16px;">
+          Bagikan link Canva dan opsi perbandingan desain untuk mendapatkan masukan dari seluruh anggota.
+        </p>
+        <a class="btn btn-primary btn-sm" href="/polls/new">Buat Polling Pertama</a>
+      <% } else { %>
+        <p style="font-size:13px; color:var(--text-2); margin-top:-6px;">
+          Divisi Publidok belum membagikan polling desain untuk saat ini.
+        </p>
+      <% } %>
+    </div>
+  </section>
+<% } else { %>
+  <div style="display:flex; flex-direction:column; gap:24px; margin-bottom:32px;">
+    <% polls.forEach((p) => { %>
+      <div class="poll-card">
+        <!-- Poll Header -->
+        <div class="poll-header">
+          <div class="poll-title-wrap">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+              <span class="poll-badge-single">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                Pilih satu desain
+              </span>
+              <span style="font-size:12px; color:var(--text-3);">
+                Dibuat oleh <%= p.creator ? p.creator.name : 'Publidok' %>
+              </span>
+            </div>
+            <h2><%= p.title %></h2>
+            <% if (p.description) { %>
+              <p style="font-size:13.5px; color:var(--text-2); margin:0;"><%= p.description %></p>
+            <% } %>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+            <a href="<%= p.canva_link %>" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="display:inline-flex; align-items:center; gap:6px; font-weight:600;">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Buka di Canva ↗
+            </a>
+
+            <% if (canManagePolls) { %>
+              <div class="action-btns" style="margin-left:4px;">
+                <a class="action-btn action-btn-edit" href="/polls/<%= p.id %>/edit" title="Edit polling" aria-label="Edit polling <%= p.title %>">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </a>
+                <form method="post" action="/polls/<%= p.id %>/delete" data-confirm="Polling &quot;<%= p.title %>&quot; akan dihapus." data-confirm-title="Hapus polling?">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button class="action-btn action-btn-delete" type="submit" title="Hapus polling" aria-label="Hapus polling <%= p.title %>">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                  </button>
+                </form>
+              </div>
+            <% } %>
+          </div>
+        </div>
+
+        <!-- Poll Options (WhatsApp style comparison) -->
+        <div class="poll-body">
+          <div class="poll-options-list">
+            <% p.options.forEach((opt) => { %>
+              <form method="post" action="/polls/<%= p.id %>/vote" style="margin:0;">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <input type="hidden" name="option_id" value="<%= opt.id %>">
+                <input type="hidden" name="return_to" value="/polls">
+                <button type="submit" class="poll-option-btn <%= opt.isSelected ? 'is-selected' : '' %>" title="<%= opt.isSelected ? 'Klik untuk membatalkan pilihan' : 'Pilih desain ini' %>">
+                  <div class="poll-option-content">
+                    <div class="poll-option-left">
+                      <span class="poll-radio-indicator">
+                        <% if (opt.isSelected) { %>
+                          <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        <% } %>
+                      </span>
+                      <span class="poll-option-text"><%= opt.text %></span>
+                      <% if (opt.link) { %>
+                        <a
+                          href="<%= opt.link %>"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="poll-item-link-badge"
+                          onclick="event.stopPropagation();"
+                          title="Buka Canva untuk <%= opt.text %>"
+                        >
+                          <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                          Lihat Desain ↗
+                        </a>
+                      <% } %>
+                    </div>
+                    <div class="poll-option-right">
+                      <span><%= opt.voteCount %> suara</span>
+                      <span style="font-size:12px; opacity:0.75;">(<%= opt.percentage %>%)</span>
+                    </div>
+                  </div>
+                  <div class="poll-progress-bg">
+                    <div class="poll-progress-bar" style="width: <%= opt.percentage %>%;"></div>
+                  </div>
+                </button>
+              </form>
+            <% }) %>
+          </div>
+        </div>
+
+        <!-- Poll Footer -->
+        <div class="poll-footer">
+          <span style="font-size:12.5px; color:var(--text-2);">
+            Total: <strong><%= p.totalVotes %></strong> suara dari anggota organisasi
+          </span>
+          <span style="font-size:12px; color:var(--text-3); font-style:italic;">
+            <%= p.userHasVoted ? '✓ Anda sudah memberikan suara (klik opsi lain untuk mengubah pilihan).' : 'Pilih salah satu opsi desain di atas.' %>
+          </span>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>

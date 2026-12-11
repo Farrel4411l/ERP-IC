@@ -1,0 +1,684 @@
+/* ==========================================================================
+   Reusable UI Components (Buttons, Badges, Leaf, Modals, Alerts)
+   ========================================================================== */
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.btn-sm {
+  padding: 6px 13px;
+  font-size: 12.5px;
+  border-radius: var(--radius-xs);
+}
+
+.btn-block {
+  width: 100%;
+  padding: 11px 18px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(93, 135, 255, 0.28);
+}
+.btn-primary:hover {
+  background: var(--primary-hover);
+  box-shadow: 0 6px 18px rgba(93, 135, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: #ffffff;
+  border-color: var(--line-light);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-2);
+}
+.btn-ghost:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(250, 137, 107, 0.28);
+}
+.btn-danger:hover {
+  background: var(--danger-dark);
+  box-shadow: 0 6px 18px rgba(250, 137, 107, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-danger-ghost {
+  background: transparent;
+  color: var(--danger);
+}
+.btn-danger-ghost:hover {
+  background: var(--danger-light);
+}
+
+.icon-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.icon-btn:hover {
+  background: var(--surface-hover);
+  color: var(--primary);
+}
+
+/* ── Badges, Status & Chips ── */
+.badge, .status, .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.badge-superadmin {
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+}
+.badge-admin {
+  background: var(--success-light);
+  color: var(--success-dark);
+  border: 1px solid var(--success-border);
+}
+.badge-acara {
+  background: var(--amber-light, #fff8e1);
+  color: var(--amber, #b45309);
+  border: 1px solid var(--amber-border, #fde68a);
+}
+.badge-publidok {
+  background: #f3e8ff;
+  color: #7c3aed;
+  border: 1px solid #ddd6fe;
+}
+.badge-perkap {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+.badge-humas {
+  background: #ecfeff;
+  color: #0891b2;
+  border: 1px solid #a5f3fc;
+}
+.badge-bendahara {
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+}
+
+.status-upcoming {
+  background: var(--warning-light);
+  color: #b27300;
+  border: 1px solid var(--warning-border);
+}
+.status-today {
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+}
+.status-done {
+  background: var(--surface-hover);
+  color: var(--text-3);
+  border: 1px solid var(--line);
+}
+
+.chip {
+  background: var(--success-light);
+  color: var(--success-dark);
+}
+
+/* ── Avatar ── */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--cyan) 100%);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(93, 135, 255, 0.28);
+}
+
+/* ── Calendar Leaf ── */
+.leaf {
+  --leaf-top: var(--danger);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  width: 60px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+.leaf-month {
+  width: 100%;
+  padding: 3px 0 2px;
+  background: var(--leaf-top);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.leaf-day {
+  padding: 3px 0 5px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--text);
+}
+.leaf-sm {
+  width: 48px;
+  border-radius: var(--radius-xs);
+}
+.leaf-sm .leaf-day {
+  font-size: 18px;
+  padding: 2px 0 4px;
+}
+.leaf-done {
+  --leaf-top: #98a6ad;
+}
+.leaf-done .leaf-day {
+  color: var(--text-3);
+}
+.leaf-today {
+  --leaf-top: var(--primary);
+}
+
+/* ── Alerts ── */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 13px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.alert ul {
+  padding-left: 18px;
+  list-style: disc;
+}
+.alert-success {
+  background: var(--success-light);
+  color: #0b6855;
+  border-color: var(--success-border);
+}
+.alert-error {
+  background: var(--danger-light);
+  color: #b3391b;
+  border-color: var(--danger-border);
+}
+.alert-close {
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.7;
+}
+.alert-close:hover {
+  opacity: 1;
+}
+
+/* ── Modal Dialog ── */
+.modal {
+  width: min(440px, calc(100vw - 32px));
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+.modal::backdrop {
+  background: rgba(42, 53, 71, 0.45);
+  backdrop-filter: blur(4px);
+}
+.modal[open] {
+  animation: modalPop 0.18s ease-out;
+}
+.modal h2 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+.modal p {
+  color: var(--text-2);
+  margin-bottom: 22px;
+  font-size: 13.5px;
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+/* ── Error Page ── */
+body.error-page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px;
+  text-align: center;
+  background: var(--bg);
+}
+.error-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 440px;
+  background: var(--surface);
+  padding: 36px 32px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.leaf-error {
+  width: 90px;
+}
+.leaf-error .leaf-month {
+  font-size: 12px;
+  padding: 5px 0 3px;
+  background: var(--danger);
+}
+.leaf-error .leaf-day {
+  font-size: 34px;
+  padding: 8px 0 12px;
+}
+
+/* ==========================================================================
+   Keuangan / Data Pembayaran Kas Grid
+   ========================================================================== */
+
+.kas-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.kas-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  flex-wrap: wrap;
+}
+
+.kas-banner-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kas-banner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.kas-banner-badge.editable {
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+}
+.kas-banner-badge.readonly {
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+}
+
+/* ── Kas Summary Stat Cards ── */
+.kas-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.kas-stat-card {
+  background: #ffffff;
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.kas-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.kas-stat-icon.green {
+  background: #e6fffa;
+  color: #02b392;
+}
+.kas-stat-icon.blue {
+  background: #ecf2ff;
+  color: #5d87ff;
+}
+.kas-stat-icon.purple {
+  background: #f5f3ff;
+  color: #7c3aed;
+}
+.kas-stat-icon.amber {
+  background: #fef5e5;
+  color: #ffa800;
+}
+
+.kas-stat-meta .label {
+  font-size: 12px;
+  color: var(--text-3);
+  font-weight: 500;
+}
+.kas-stat-meta .value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-display);
+}
+
+/* ── Filter / Search Bar ── */
+.kas-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.kas-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  box-shadow: var(--shadow-sm);
+  min-width: 260px;
+}
+.kas-search-box input {
+  border: none;
+  outline: none;
+  font-size: 13.5px;
+  color: var(--text);
+  width: 100%;
+}
+
+.kas-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.kas-filter-pill {
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.kas-filter-pill:hover,
+.kas-filter-pill.active {
+  background: var(--primary-light);
+  border-color: var(--primary-border);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ── Spreadsheet-like Kas Table ── */
+.kas-table-card {
+  background: #ffffff;
+  border-radius: var(--radius-sm);
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.kas-table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+  position: relative;
+}
+
+.kas-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+  color: #1e293b;
+}
+
+.kas-table th,
+.kas-table td {
+  border-right: 1px solid #cbd5e1;
+  border-bottom: 1px solid #cbd5e1;
+  padding: 8px 10px;
+  white-space: nowrap;
+}
+
+.kas-table th {
+  background: #f1f5f9;
+  font-weight: 700;
+  color: #0f172a;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  font-size: 12.5px;
+}
+
+.kas-table th.th-no {
+  width: 48px;
+  min-width: 48px;
+}
+.kas-table th.th-nama {
+  text-align: left;
+  min-width: 220px;
+}
+.kas-table th.th-month {
+  width: 78px;
+  min-width: 78px;
+}
+.kas-table th.th-total {
+  min-width: 120px;
+  text-align: right;
+  background: #e2e8f0;
+}
+
+/* Sticky first two columns */
+.kas-table .col-no {
+  text-align: center;
+  font-weight: 600;
+  color: #64748b;
+  background: #ffffff;
+  position: sticky;
+  left: 0;
+  z-index: 5;
+}
+.kas-table .col-name {
+  text-align: left;
+  background: #ffffff;
+  position: sticky;
+  left: 48px;
+  z-index: 5;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.03);
+}
+
+.kas-table tr:hover td {
+  background: #f8fafc;
+}
+.kas-table tr:hover td.col-no,
+.kas-table tr:hover td.col-name {
+  background: #f8fafc;
+}
+
+.kas-table td.col-month {
+  text-align: center;
+  padding: 6px 4px;
+}
+
+.kas-table td.col-total {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #0f172a;
+  background: #f8fafc;
+}
+.kas-table td.col-total.is-lunas {
+  color: #059669;
+  background: #ecfdf5;
+  font-weight: 700;
+}
+
+/* ── Checkbox Button UI ── */
+.kas-chk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: #ffffff;
+  border: 1.5px solid #94a3b8;
+  cursor: pointer;
+  padding: 0;
+  color: transparent;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.kas-chk-btn.is-checked {
+  background: #475569;
+  border-color: #475569;
+  color: #ffffff;
+}
+
+.kas-chk-btn:hover:not(:disabled) {
+  transform: scale(1.15);
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.kas-chk-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.9;
+}
+.kas-chk-btn:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.kas-chk-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.5;
+}
+
+/* Floating Toast Notification */
+.kas-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #1e293b;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 9999;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.kas-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+

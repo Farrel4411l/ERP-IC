@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> – <%= appName %></title>
+  <link rel="icon" type="image/png" href="/web_logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth">
+
+  <!-- ═══════════════════════════════════════════
+       LEFT  –  Art / Branding panel
+  ════════════════════════════════════════════ -->
+  <section class="auth-art" aria-hidden="true">
+    <div class="auth-art-inner">
+
+      <div class="auth-org-badge">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        Informatics Community
+      </div>
+
+      <h2 class="auth-tagline">
+        Satu platform untuk<br>
+        <span>seluruh operasional</span><br>
+        Informatics Community
+      </h2>
+
+      <p class="auth-subtitle">
+        Kelola jadwal acara, pengguna, dan seluruh aktivitas
+        organisasi kampusmu dari satu dasbor yang powerful.
+      </p>
+
+      <div class="auth-stats">
+        <div class="auth-stat">
+          <span class="auth-stat-value">3+</span>
+          <span class="auth-stat-label">Divisi aktif</span>
+        </div>
+        <div class="auth-stat">
+          <span class="auth-stat-value">24/7</span>
+          <span class="auth-stat-label">Akses online</span>
+        </div>
+        <div class="auth-stat">
+          <span class="auth-stat-value">100%</span>
+          <span class="auth-stat-label">Terstruktur</span>
+        </div>
+      </div>
+
+      <div class="leaf-stack">
+        <div class="leaf leaf-1">
+          <span class="leaf-month">Nov</span>
+          <span class="leaf-day">14</span>
+        </div>
+        <div class="leaf leaf-2">
+          <span class="leaf-month">Des</span>
+          <span class="leaf-day">02</span>
+        </div>
+        <div class="leaf leaf-3">
+          <span class="leaf-month">Jan</span>
+          <span class="leaf-day">21</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       RIGHT  –  Login form panel
+  ════════════════════════════════════════════ -->
+  <section class="auth-panel">
+    <form class="auth-card" method="post" action="/login" autocomplete="on">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <!-- Brand -->
+      <div class="brand brand-login">
+        <div class="login-logo-card">
+          <img src="/web_logo.png" alt="<%= appName %>" class="login-logo">
+        </div>
+      </div>
+
+      <div class="auth-card-divider"></div>
+
+      <h1>Selamat datang kembali</h1>
+      <p class="auth-card-sub">Masuk menggunakan kredensial yang diberikan oleh superadmin.</p>
+
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-error" role="alert">
+          <span><%= error %></span>
+        </div>
+      <% } %>
+
+      <label class="field">
+        <span>Username</span>
+        <input
+          type="text"
+          name="username"
+          value="<%= username %>"
+          required autofocus
+          autocomplete="username"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="Masukkan username"
+        >
+      </label>
+
+      <label class="field">
+        <span>Password</span>
+        <div class="input-group">
+          <input
+            type="password"
+            name="password"
+            id="password"
+            required
+            autocomplete="current-password"
+            placeholder="••••••••"
+          >
+          <button type="button" class="input-addon" data-toggle-password="#password">
+            Tampilkan
+          </button>
+        </div>
+      </label>
+
+      <button class="btn btn-primary btn-block" type="submit" style="margin-top:4px;">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        Masuk ke Dashboard
+      </button>
+
+      <p style="margin-top:20px; text-align:center; font-size:12.5px; color:var(--text-3);">
+        Belum punya akun? Hubungi superadmin organisasimu.
+      </p>
+    </form>
+  </section>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

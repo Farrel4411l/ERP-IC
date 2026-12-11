@@ -1,0 +1,268 @@
+/* ============================================================
+   Profile & Settings Page
+   ============================================================ */
+
+/* Page wrapper */
+.profile-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 0 40px;
+}
+
+/* ── Profile Hero ── */
+.profile-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #fff;
+  border: 1px solid var(--line-light);
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.04);
+}
+
+.profile-hero-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.profile-hero-img {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--line-light);
+  display: block;
+}
+
+.profile-hero-initials {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary) 0%, #7c3aed 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  user-select: none;
+}
+
+.profile-avatar-remove-btn {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ef4444;
+  color: #fff;
+  border: 2px solid #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background .15s;
+}
+.profile-avatar-remove-btn:hover { background: #b91c1c; }
+
+.profile-hero-info { flex: 1; min-width: 0; }
+
+.profile-hero-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 6px;
+}
+
+.profile-hero-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.profile-hero-jabatan {
+  color: var(--text-muted);
+  font-size: .875rem;
+}
+
+.profile-hero-username {
+  font-size: .85rem;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+
+/* ── Two-column grid ── */
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 680px) {
+  .profile-grid { grid-template-columns: 1fr; }
+  .profile-hero { flex-direction: column-reverse; text-align: center; }
+  .profile-hero-meta { justify-content: center; }
+}
+
+/* ── Profile Card ── */
+.profile-card {
+  background: #fff;
+  border: 1px solid var(--line-light);
+  border-radius: 14px;
+  padding: 22px 24px 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.04);
+  transition: border-color .15s, box-shadow .15s;
+}
+.profile-card-active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(var(--primary-rgb, 67,97,238),.08), 0 1px 4px rgba(0,0,0,.06);
+}
+
+.profile-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.profile-card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.profile-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 2px;
+}
+
+.profile-card-sub {
+  font-size: .8125rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ── Avatar dropzone ── */
+.profile-avatar-form { display: flex; flex-direction: column; gap: 0; }
+
+.avatar-dropzone {
+  border: 2px dashed var(--line-light);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+  user-select: none;
+}
+.avatar-dropzone:hover,
+.avatar-dropzone.drag-over {
+  border-color: var(--primary);
+  background: rgba(67,97,238,.03);
+}
+
+.avatar-dropzone-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 16px 14px;
+  gap: 10px;
+}
+
+.avatar-dropzone-preview { display: flex; justify-content: center; }
+
+.avatar-dropzone-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--line-light);
+}
+
+.avatar-dropzone-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: .875rem;
+}
+
+.avatar-dropzone-hint {
+  font-size: .78rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Size warning */
+.profile-size-warn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #ef4444;
+  font-size: .8125rem;
+  margin-top: 8px;
+}
+
+/* ── Password field wrap ── */
+.field-pwd-wrap {
+  position: relative;
+}
+.field-pwd-wrap input {
+  padding-right: 40px;
+}
+
+.field-pwd-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  padding: 0;
+  transition: color .15s;
+}
+.field-pwd-toggle:hover { color: var(--primary); }
+
+/* ── Password strength bar ── */
+.pwd-strength-bar {
+  height: 4px;
+  border-radius: 99px;
+  background: var(--line-light);
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.pwd-strength-fill {
+  height: 100%;
+  border-radius: 99px;
+  width: 0;
+  transition: width .3s, background .3s;
+}
+
+.pwd-strength-label {
+  font-size: .78rem;
+  margin-top: 4px;
+  min-height: 1.1em;
+}
+
+.pwd-match-label {
+  font-size: .78rem;
+  margin-top: 4px;
+  min-height: 1.1em;
+}

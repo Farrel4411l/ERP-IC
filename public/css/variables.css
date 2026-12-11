@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Design Tokens & Variables (Modernize Light Theme)
+   ========================================================================== */
+
+:root {
+  /* Surface & Background */
+  --bg:             #f4f6fa;
+  --bg-subtle:      #f8fafd;
+  --surface:        #ffffff;
+  --surface-hover:  #f6f9fc;
+  --sidebar-bg:     #ffffff;
+  --topbar-bg:      rgba(255, 255, 255, 0.88);
+
+  /* Lines & Borders */
+  --line:           #ebf1f6;
+  --line-light:     #dfe5ef;
+  --line-subtle:    #f1f5f9;
+
+  /* Typography / Text Colors */
+  --text:           #2a3547;
+  --text-2:         #5a6a85;
+  --text-3:         #7c8fac;
+  --text-muted:     #98a6ad;
+  --text-light:     #ffffff;
+
+  /* Primary Accent (Modernize Royal Blue) */
+  --primary:        #5d87ff;
+  --primary-hover:  #4570ea;
+  --primary-light:  #ecf2ff;
+  --primary-border: #dbe6fe;
+  --primary-glow:   rgba(93, 135, 255, 0.28);
+
+  /* Secondary & Accents */
+  --secondary:      #49beff;
+  --secondary-light:#e8f7ff;
+  --cyan:           #49beff;
+  --cyan-light:     #e8f7ff;
+
+  /* Success (Mint Green) */
+  --success:        #13deb9;
+  --success-dark:   #02b392;
+  --success-light:  #e6fffa;
+  --success-border: #c5f5eb;
+
+  /* Danger (Coral Red) */
+  --danger:         #fa896b;
+  --danger-dark:    #f3613c;
+  --danger-light:   #fdede8;
+  --danger-border:  #fedbd3;
+  --red:            #fa896b;
+  --red-soft:       #fdede8;
+
+  /* Warning (Amber Yellow) */
+  --warning:        #ffa800;
+  --warning-light:  #fef5e5;
+  --warning-border: #ffe7ba;
+  --amber:          #ffa800;
+  --amber-soft:     #fef5e5;
+
+  /* Violet */
+  --violet:         #7b68ee;
+  --violet-light:   #f3f0ff;
+
+  /* Shadows */
+  --shadow-sm:      0 2px 6px rgba(0, 0, 0, 0.04);
+  --shadow:         0 4px 20px rgba(0, 0, 0, 0.04);
+  --shadow-md:      0 6px 24px rgba(0, 0, 0, 0.06);
+  --shadow-lg:      0 12px 36px rgba(0, 0, 0, 0.08);
+
+  /* Shapes */
+  --radius:         16px;
+  --radius-md:      12px;
+  --radius-sm:      8px;
+  --radius-xs:      6px;
+
+  /* Typography */
+  --font-display:   'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body:      'Instrument Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Layout dimensions */
+  --sidebar-w:      260px;
+  --topbar-h:       68px;
+}

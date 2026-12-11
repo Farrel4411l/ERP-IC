@@ -1,0 +1,274 @@
+<%- include('../partials/header') %>
+
+<%
+  const tab = typeof activeTab !== 'undefined' ? activeTab : (typeof locals.activeTab !== 'undefined' ? locals.activeTab : 'avatar');
+  const hasAvatar = currentUser.avatar_url && currentUser.avatar_url.length > 0;
+%>
+
+<div class="profile-page">
+
+  <!-- ═══════════════════════════════════
+       PROFILE HEADER CARD
+  ════════════════════════════════════ -->
+  <div class="profile-hero">
+    <div class="profile-hero-info">
+      <h2 class="profile-hero-name"><%= currentUser.name %></h2>
+      <div class="profile-hero-meta">
+        <span class="badge badge-<%= currentUser.role %>"><%= f.roleLabel(currentUser.role) %></span>
+        <% if (currentUser.jabatan) { %>
+          <span class="profile-hero-jabatan">· <%= currentUser.jabatan %></span>
+        <% } %>
+      </div>
+      <div class="profile-hero-username">@<%= currentUser.username %></div>
+    </div>
+
+    <div class="profile-hero-avatar-wrap">
+      <% if (hasAvatar) { %>
+        <img src="<%= currentUser.avatar_url %>?v=<%= Date.now() %>" alt="Foto profil" class="profile-hero-img" id="pfpPreview">
+      <% } else { %>
+        <div class="profile-hero-initials" id="pfpPreview">
+          <%= f.initials(currentUser.name) %>
+        </div>
+      <% } %>
+      <% if (currentUser.avatar_url) { %>
+        <form method="post" action="/profile/remove-avatar" style="display:inline;">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit" class="profile-avatar-remove-btn" title="Hapus foto profil"
+            onclick="return confirm('Hapus foto profil? Akan diganti kembali ke inisial nama.')">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </form>
+      <% } %>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       FLASH / ERROR ALERTS
+  ════════════════════════════════════ -->
+  <% if (errors && errors.length) { %>
+    <div class="alert alert-error" role="alert" style="margin-bottom:16px;">
+      <span>
+        <% errors.forEach(e => { %><div><%= e %></div><% }); %>
+      </span>
+    </div>
+  <% } %>
+
+  <!-- ═══════════════════════════════════
+       TWO COLUMN CARDS
+  ════════════════════════════════════ -->
+  <div class="profile-grid">
+
+    <!-- ── Kartu: Upload Foto Profil ── -->
+    <div class="profile-card <%= tab === 'avatar' ? 'profile-card-active' : '' %>">
+      <div class="profile-card-header">
+        <div class="profile-card-icon" style="background:#ede9fe; color:#7c3aed;">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div>
+          <h3 class="profile-card-title">Foto Profil</h3>
+          <p class="profile-card-sub">Upload gambar JPG, PNG, GIF, atau WebP. Maks 2 MB.</p>
+        </div>
+      </div>
+
+      <form method="post" action="/profile/upload-avatar" enctype="multipart/form-data" class="profile-avatar-form" id="avatarForm">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+        <!-- Drop Zone -->
+        <div class="avatar-dropzone" id="avatarDropzone" onclick="document.getElementById('avatarFileInput').click()">
+          <div class="avatar-dropzone-inner">
+            <div class="avatar-dropzone-preview" id="avatarDropzonePreview">
+              <% if (hasAvatar) { %>
+                <img src="<%= currentUser.avatar_url %>" alt="Preview" class="avatar-dropzone-img" id="avatarImgPreview">
+              <% } else { %>
+                <div class="avatar-dropzone-placeholder" id="avatarPlaceholder">
+                  <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.4" style="color:#94a3b8;"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                  <span>Klik atau seret foto ke sini</span>
+                </div>
+              <% } %>
+            </div>
+            <div class="avatar-dropzone-hint">Format: JPG, PNG, GIF, WebP · Maks <strong>2 MB</strong></div>
+          </div>
+        </div>
+
+        <input type="file" name="avatar" id="avatarFileInput" accept="image/jpeg,image/jpg,image/png,image/gif,image/webp" style="display:none;" onchange="previewAvatar(event)">
+
+        <div class="profile-size-warn" id="avatarSizeWarn" style="display:none;">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Ukuran file melebihi 2 MB! Kompres terlebih dahulu.
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:14px;">
+          <button type="submit" class="btn btn-primary" id="avatarSubmitBtn" style="flex:1;">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Simpan Foto
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ── Kartu: Ubah Password ── -->
+    <div class="profile-card <%= tab === 'password' ? 'profile-card-active' : '' %>">
+      <div class="profile-card-header">
+        <div class="profile-card-icon" style="background:#ecfdf5; color:#059669;">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div>
+          <h3 class="profile-card-title">Ubah Password</h3>
+          <p class="profile-card-sub">Password baru minimal 8 karakter.</p>
+        </div>
+      </div>
+
+      <form method="post" action="/profile/change-password" class="profile-pwd-form" autocomplete="off">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+        <label class="field">
+          <span class="field-label">Password Saat Ini <span class="field-required">*</span></span>
+          <div class="field-pwd-wrap">
+            <input type="password" name="current_password" placeholder="Masukkan password saat ini" autocomplete="current-password" id="pwdCurrent">
+            <button type="button" class="field-pwd-toggle" onclick="togglePwd('pwdCurrent', this)" tabindex="-1">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Password Baru <span class="field-required">*</span></span>
+          <div class="field-pwd-wrap">
+            <input type="password" name="new_password" placeholder="Minimal 8 karakter" autocomplete="new-password" id="pwdNew" oninput="checkPwdStrength(this)">
+            <button type="button" class="field-pwd-toggle" onclick="togglePwd('pwdNew', this)" tabindex="-1">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <!-- Password strength bar -->
+          <div class="pwd-strength-bar" id="pwdStrengthBar" style="display:none;">
+            <div class="pwd-strength-fill" id="pwdStrengthFill"></div>
+          </div>
+          <div class="pwd-strength-label" id="pwdStrengthLabel"></div>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Konfirmasi Password Baru <span class="field-required">*</span></span>
+          <div class="field-pwd-wrap">
+            <input type="password" name="confirm_password" placeholder="Ulangi password baru" autocomplete="new-password" id="pwdConfirm" oninput="checkPwdMatch()">
+            <button type="button" class="field-pwd-toggle" onclick="togglePwd('pwdConfirm', this)" tabindex="-1">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="pwd-match-label" id="pwdMatchLabel"></div>
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top:4px;">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v14a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Simpan Password Baru
+        </button>
+      </form>
+    </div>
+
+  </div><!-- .profile-grid -->
+</div><!-- .profile-page -->
+
+<script>
+// ── Avatar preview ──
+function previewAvatar(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const MAX = 2 * 1024 * 1024;
+  const warn = document.getElementById('avatarSizeWarn');
+  const btn = document.getElementById('avatarSubmitBtn');
+
+  if (file.size > MAX) {
+    warn.style.display = 'flex';
+    btn.disabled = true;
+    return;
+  }
+  warn.style.display = 'none';
+  btn.disabled = false;
+
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const preview = document.getElementById('avatarDropzonePreview');
+    preview.innerHTML = `<img src="${ev.target.result}" alt="Preview" class="avatar-dropzone-img" style="width:120px;height:120px;border-radius:50%;object-fit:cover;">`;
+    // Also update topbar avatar if img
+    const topbarAvatar = document.querySelector('.topbar-avatar-img');
+    if (topbarAvatar) topbarAvatar.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+// ── Drag & drop ──
+const dropzone = document.getElementById('avatarDropzone');
+if (dropzone) {
+  dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('drag-over'); });
+  dropzone.addEventListener('dragleave', () => { dropzone.classList.remove('drag-over'); });
+  dropzone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropzone.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file && file.type.startsWith('image/')) {
+      const input = document.getElementById('avatarFileInput');
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      input.files = dt.files;
+      previewAvatar({ target: input });
+    }
+  });
+}
+
+// ── Password visibility toggle ──
+function togglePwd(id, btn) {
+  const input = document.getElementById(id);
+  if (!input) return;
+  const isText = input.type === 'text';
+  input.type = isText ? 'password' : 'text';
+  btn.style.color = isText ? '' : 'var(--primary)';
+}
+
+// ── Password strength ──
+function checkPwdStrength(input) {
+  const val = input.value;
+  const bar = document.getElementById('pwdStrengthBar');
+  const fill = document.getElementById('pwdStrengthFill');
+  const label = document.getElementById('pwdStrengthLabel');
+
+  if (!val) { bar.style.display = 'none'; label.textContent = ''; return; }
+  bar.style.display = 'block';
+
+  let score = 0;
+  if (val.length >= 8) score++;
+  if (val.length >= 12) score++;
+  if (/[A-Z]/.test(val)) score++;
+  if (/[0-9]/.test(val)) score++;
+  if (/[^A-Za-z0-9]/.test(val)) score++;
+
+  const levels = [
+    { pct: '20%', color: '#ef4444', text: 'Sangat lemah' },
+    { pct: '40%', color: '#f97316', text: 'Lemah' },
+    { pct: '60%', color: '#eab308', text: 'Cukup' },
+    { pct: '80%', color: '#22c55e', text: 'Kuat' },
+    { pct: '100%', color: '#10b981', text: 'Sangat kuat' },
+  ];
+  const lvl = levels[Math.min(score - 1, 4)] || levels[0];
+  fill.style.width = lvl.pct;
+  fill.style.background = lvl.color;
+  label.textContent = lvl.text;
+  label.style.color = lvl.color;
+}
+
+// ── Password match ──
+function checkPwdMatch() {
+  const newPwd = document.getElementById('pwdNew')?.value;
+  const confirmPwd = document.getElementById('pwdConfirm')?.value;
+  const label = document.getElementById('pwdMatchLabel');
+  if (!confirmPwd) { label.textContent = ''; return; }
+  if (newPwd === confirmPwd) {
+    label.textContent = '✓ Password cocok';
+    label.style.color = '#10b981';
+  } else {
+    label.textContent = '✗ Password tidak cocok';
+    label.style.color = '#ef4444';
+  }
+}
+</script>
+
+<%- include('../partials/footer') %>

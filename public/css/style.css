@@ -1,0 +1,14 @@
+/* ==========================================================================
+   IC-ERP – Master Stylesheet (Modernize Theme)
+   Modular architecture: imports separate, cleanly organized style files
+   ========================================================================== */
+
+@import './variables.css';
+@import './base.css';
+@import './components.css';
+@import './layout.css';
+@import './dashboard.css';
+@import './forms.css';
+@import './tables.css';
+@import './auth.css';
+@import './profile.css';

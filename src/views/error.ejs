@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> – <%= appName %></title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="error-page">
+  <div class="error-box">
+    <div class="leaf leaf-error"><span class="leaf-month">Error</span><span class="leaf-day"><%= status %></span></div>
+    <h1><%= title %></h1>
+    <p class="muted"><%= message %></p>
+    <a class="btn btn-primary" href="<%= currentUser ? '/dashboard' : '/login' %>">
+      <%= currentUser ? 'Kembali ke dashboard' : 'Ke halaman masuk' %>
+    </a>
+  </div>
+</body>
+</html>

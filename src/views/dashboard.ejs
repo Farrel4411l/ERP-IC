@@ -1,0 +1,261 @@
+<%- include('partials/header') %>
+
+<!-- ═══════════════════════════
+     HERO BANNER
+════════════════════════════ -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">
+      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="display:inline;vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <%= new Date().toLocaleDateString('id-ID', { weekday:'long', year:'numeric', month:'long', day:'numeric' }) %>
+    </p>
+    <h2>Halo, <%= currentUser.name %> 👋</h2>
+    <p>
+      <% if (isSuperadmin) { %>
+        Anda masuk sebagai <strong style="color:var(--primary)">Superadmin</strong>. Kelola pengguna dan seluruh jadwal acara organisasi.
+      <% } else if (currentUser.role === 'acara') { %>
+        Anda masuk sebagai <strong style="color:var(--amber)">Acara</strong>. Anda dapat membuat dan mengelola jadwal acara organisasi.
+      <% } else if (currentUser.role === 'publidok') { %>
+        Anda masuk sebagai <strong style="color:#7c3aed">Publidok</strong>. Bagikan link design Canva untuk polling ke seluruh anggota.
+      <% } else if (currentUser.role === 'perkap') { %>
+        Anda masuk sebagai <strong style="color:#475569">Perkap</strong>. Pantau jadwal acara dan polling perbandingan desain organisasi.
+      <% } else if (currentUser.role === 'humas') { %>
+        Anda masuk sebagai <strong style="color:#0891b2">Humas</strong>. Pantau jadwal acara dan polling perbandingan desain organisasi.
+      <% } else if (currentUser.role === 'bendahara') { %>
+        Anda masuk sebagai <strong style="color:#059669">Bendahara</strong>. Kelola validasi kas organisasi, pantau jadwal acara, dan polling desain.
+      <% } else { %>
+        Anda masuk sebagai <strong style="color:var(--success-dark)">Admin</strong>. Pantau dan kelola jadwal acara organisasi.
+      <% } %>
+    </p>
+  </div>
+  <div class="hero-actions">
+    <% if (canManageSchedules) { %>
+    <a class="btn btn-primary" href="/schedules/new">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Tambah Jadwal
+    </a>
+    <% } %>
+    <% if (canManagePolls) { %>
+    <a class="btn btn-outline" href="/polls/new" style="background:rgba(255,255,255,0.85);border-color:#c4b5fd;color:#7c3aed;">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      Buat Polling Desain
+    </a>
+    <% } %>
+    <% if (currentUser.role === 'bendahara' || currentUser.role === 'superadmin') { %>
+      <a class="btn btn-outline" href="/keuangan" style="background:rgba(255,255,255,0.85);border-color:#a7f3d0;color:#059669;">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        Validasi Kas
+      </a>
+    <% } %>
+    <% if (isSuperadmin) { %>
+      <a class="btn btn-outline" href="/users/new">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Tambah Pengguna
+      </a>
+    <% } %>
+  </div>
+</section>
+
+<!-- ═══════════════════════════
+     STAT CARDS
+════════════════════════════ -->
+<section class="stats <%= canViewUsers ? 'stats-4' : 'stats-3' %>">
+  <div class="stat">
+    <div class="stat-glow stat-glow-cyan"></div>
+    <div class="stat-icon stat-icon-cyan">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg>
+    </div>
+    <div class="stat-value"><%= stats.upcomingCount %></div>
+    <div class="stat-label">Acara akan datang</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-glow stat-glow-orange"></div>
+    <div class="stat-icon stat-icon-orange">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+    </div>
+    <div class="stat-value"><%= stats.totalEvents %></div>
+    <div class="stat-label">Total jadwal acara</div>
+  </div>
+
+  <% if (canViewUsers) { %>
+  <div class="stat">
+    <div class="stat-glow stat-glow-violet"></div>
+    <div class="stat-icon stat-icon-violet">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14.3c2 .7 3.5 2.4 3.5 5.7"/></svg>
+    </div>
+    <div class="stat-value"><%= stats.totalUsers %></div>
+    <div class="stat-label">Pengguna terdaftar</div>
+  </div>
+  <% } %>
+
+  <div class="stat <%= canViewFinances ? 'stat-clickable' : '' %>" <%= canViewFinances ? 'onclick="location.href=\'/keuangan\'" style="cursor:pointer;"' : '' %>>
+    <div class="stat-glow stat-glow-green"></div>
+    <div class="stat-icon stat-icon-green">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20M6 14h.01M10 14h4"/></svg>
+    </div>
+    <div class="stat-value">
+      <% if (stats.isKasPaid) { %>
+        <span style="color:var(--success-dark)">Rp 0</span>
+        <span style="font-size:12px; font-weight:600; color:var(--success-dark); vertical-align:middle; margin-left:4px;">(Lunas)</span>
+      <% } else { %>
+        <%= stats.kasDueFormatted %>
+      <% } %>
+    </div>
+    <div class="stat-label">
+      Kas yang harus dibayar
+      <% if (canViewFinances) { %>
+        <span style="font-size:11px; color:var(--text-3); font-weight:normal;">→</span>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════
+     DASHBOARD MAIN GRID (POLLING & JADWAL ACARA BERSEBELAHAN)
+════════════════════════════ -->
+<div class="dashboard-main-grid <%= (latestPoll || canManagePolls) ? 'has-poll' : '' %>">
+
+  <!-- ── Kolom 1: Design Polling ── -->
+  <% if (latestPoll) { %>
+  <section class="poll-card">
+    <div class="poll-header">
+      <div class="poll-title-wrap">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+          <span class="poll-badge-single">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            Pilih satu desain
+          </span>
+          <span style="font-size:12px; color:var(--text-3);">
+            Oleh <%= latestPoll.creator ? latestPoll.creator.name : 'Publidok' %>
+          </span>
+        </div>
+        <h2><%= latestPoll.title %></h2>
+        <% if (latestPoll.description) { %>
+          <p style="font-size:13px; color:var(--text-2); margin:0;"><%= latestPoll.description %></p>
+        <% } %>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+        <a href="/polls" class="btn btn-outline btn-sm">Lihat Semua</a>
+      </div>
+    </div>
+
+    <div class="poll-body">
+      <div class="poll-options-list">
+        <% latestPoll.options.forEach((opt) => { %>
+          <form method="post" action="/polls/<%= latestPoll.id %>/vote" style="margin:0;">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <input type="hidden" name="option_id" value="<%= opt.id %>">
+            <input type="hidden" name="return_to" value="/dashboard">
+            <button type="submit" class="poll-option-btn <%= opt.isSelected ? 'is-selected' : '' %>" title="<%= opt.isSelected ? 'Klik untuk membatalkan pilihan' : 'Pilih desain ini' %>">
+              <div class="poll-option-content">
+                <div class="poll-option-left">
+                  <span class="poll-radio-indicator">
+                    <% if (opt.isSelected) { %>
+                      <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                    <% } %>
+                  </span>
+                  <span class="poll-option-text"><%= opt.text %></span>
+                  <% if (opt.link) { %>
+                    <a
+                      href="<%= opt.link %>"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="poll-item-link-badge"
+                      onclick="event.stopPropagation();"
+                      title="Buka Canva untuk <%= opt.text %>"
+                    >
+                      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                      Lihat Desain ↗
+                    </a>
+                  <% } %>
+                </div>
+                <div class="poll-option-right">
+                  <span><%= opt.voteCount %> suara</span>
+                  <span style="font-size:12px; opacity:0.75;">(<%= opt.percentage %>%)</span>
+                </div>
+              </div>
+              <div class="poll-progress-bg">
+                <div class="poll-progress-bar" style="width: <%= opt.percentage %>%;"></div>
+              </div>
+            </button>
+          </form>
+        <% }) %>
+      </div>
+    </div>
+
+    <div class="poll-footer">
+      <span style="font-size:12px; color:var(--text-2);">
+        Total: <strong><%= latestPoll.totalVotes %></strong> suara
+      </span>
+      <span style="font-size:11.5px; color:var(--text-3); font-style:italic;">
+        <%= latestPoll.userHasVoted ? '✓ Suara Anda tercatat' : 'Pilih 1 opsi di atas' %>
+      </span>
+    </div>
+  </section>
+  <% } else if (canManagePolls) { %>
+  <section class="poll-card" style="border-style:dashed;">
+    <div style="padding:24px 22px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:12px; min-height:220px;">
+      <div>
+        <h3 style="font-size:15px; font-weight:700; color:var(--text); margin:0 0 4px;">Belum Ada Polling Desain Aktif</h3>
+        <p style="font-size:13px; color:var(--text-2); margin:0;">Bagikan tautan Canva dan opsi desain untuk mendapatkan suara dari seluruh anggota.</p>
+      </div>
+      <a href="/polls/new" class="btn btn-primary btn-sm">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Buat Polling Desain
+      </a>
+    </div>
+  </section>
+  <% } %>
+
+  <!-- ── Kolom 2: Jadwal Acara Terdekat ── -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:middle;margin-right:6px;color:var(--primary)"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg>
+        Acara Terdekat
+      </h2>
+      <a class="btn btn-outline btn-sm" href="/schedules">
+        Lihat semua
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <% if (!upcoming.length) { %>
+      <div class="empty">
+        <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-3)"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg>
+        <p>Belum ada acara yang akan datang.</p>
+        <% if (canManageSchedules) { %>
+          <a class="btn btn-primary btn-sm" href="/schedules/new">Buat jadwal pertama</a>
+        <% } %>
+      </div>
+    <% } else { %>
+      <ul class="event-list">
+        <% upcoming.forEach((ev) => { const st = f.eventStatus(ev.event_date); %>
+          <li class="event-row">
+            <div class="leaf leaf-sm leaf-<%= st.key %>">
+              <span class="leaf-month"><%= f.monthOf(ev.event_date) %></span>
+              <span class="leaf-day"><%= f.dayOf(ev.event_date) %></span>
+            </div>
+            <div class="event-main">
+              <strong><%= ev.title %></strong>
+              <span class="muted">
+                <%= f.fmtDate(ev.event_date) %><% if (ev.event_time) { %>, pukul <%= f.fmtTimeRange(ev.event_time, ev.end_time) %><% } %><% if (ev.location) { %> · <%= ev.location %><% } %>
+              </span>
+            </div>
+            <span class="status status-<%= st.key %>"><%= st.label %></span>
+            <% if (canManageSchedules) { %>
+            <a class="action-btn action-btn-edit" href="/schedules/<%= ev.id %>/edit" title="Edit jadwal" aria-label="Edit jadwal <%= ev.title %>">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </a>
+            <% } %>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </section>
+
+</div>
+
+<%- include('partials/footer') %>

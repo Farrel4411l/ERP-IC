@@ -1,0 +1,332 @@
+<%- include('../partials/header') %>
+
+<div class="kas-container">
+
+  <!-- ═════════════════════════════════════════════════════════
+       BANNER / PERMISSION HEADER
+  ══════════════════════════════════════════════════════════ -->
+  <div class="kas-banner">
+    <div class="kas-banner-info">
+      <div>
+        <h2 style="font-size:18px; font-weight:700; margin:0 0 4px 0; color:var(--text);">Data Pembayaran Uang Kas Anggota</h2>
+        <p style="font-size:13px; color:var(--text-2); margin:0;">
+          Kepengurusan Informatics Community • Periode <strong><%= period %></strong> • Iuran Kas <strong><%= fmtRupiah(monthlyAmount) %> / bulan</strong>
+        </p>
+      </div>
+    </div>
+    <div>
+      <% if (canEdit) { %>
+        <span class="kas-banner-badge editable" title="Anda memiliki hak akses penuh untuk memvalidasi pembayaran kas">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Mode Validasi Kas (<%= currentUser.role === 'bendahara' ? 'Bendahara' : 'SuperAdmin' %>)
+        </span>
+      <% } else { %>
+        <span class="kas-banner-badge readonly" title="Admin hanya memiliki hak baca pada panel Keuangan">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          Mode Hanya Baca (Admin)
+        </span>
+      <% } %>
+    </div>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════════
+       RINGKASAN STAT KAS
+  ══════════════════════════════════════════════════════════ -->
+  <div class="kas-stats">
+    <div class="kas-stat-card">
+      <div class="kas-stat-icon green">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20M6 14h.01M10 14h4"/></svg>
+      </div>
+      <div class="kas-stat-meta">
+        <div class="label">Total Kas Terkumpul</div>
+        <div class="value" id="stat-grand-total"><%= fmtRupiah(stats.grandTotal) %></div>
+      </div>
+    </div>
+
+    <div class="kas-stat-card">
+      <div class="kas-stat-icon blue">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+      </div>
+      <div class="kas-stat-meta">
+        <div class="label">Sudah Bayar (<%= stats.currentMonthName %>)</div>
+        <div class="value" id="stat-month-paid"><%= stats.currentMonthPaidCount %> <span style="font-size:13px; font-weight:400; color:var(--text-3);">/ <%= stats.totalMembers %> orang</span></div>
+      </div>
+    </div>
+
+    <div class="kas-stat-card">
+      <div class="kas-stat-icon purple">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+      </div>
+      <div class="kas-stat-meta">
+        <div class="label">Lunas 1 Tahun Penuh</div>
+        <div class="value" id="stat-lunas-count"><%= stats.lunasCount %> <span style="font-size:13px; font-weight:400; color:var(--text-3);">anggota</span></div>
+      </div>
+    </div>
+
+    <div class="kas-stat-card">
+      <div class="kas-stat-icon amber">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div class="kas-stat-meta">
+        <div class="label">Iuran Kas Per Bulan</div>
+        <div class="value"><%= fmtRupiah(monthlyAmount) %></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════════
+       PENCARIAN & FILTER CEPAT
+  ══════════════════════════════════════════════════════════ -->
+  <div class="kas-controls">
+    <div class="kas-search-box">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="kasSearchInput" placeholder="Cari nama anggota atau username…" oninput="filterKasTable()">
+    </div>
+    <div class="kas-filters">
+      <button class="kas-filter-pill active" onclick="setFilter('all', this)">Semua (<%= rows.length %>)</button>
+      <button class="kas-filter-pill" onclick="setFilter('lunas', this)">Lunas 1 Tahun</button>
+      <button class="kas-filter-pill" onclick="setFilter('paid-now', this)">Sudah Bayar <%= stats.currentMonthName %></button>
+      <button class="kas-filter-pill" onclick="setFilter('unpaid-now', this)">Belum Bayar <%= stats.currentMonthName %></button>
+    </div>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════════
+       TABEL PEMBAYARAN KAS
+  ══════════════════════════════════════════════════════════ -->
+  <div class="kas-table-card">
+    <div class="kas-table-wrap">
+      <table class="kas-table" id="kasTable">
+        <thead>
+          <tr>
+            <th class="th-no">NO.</th>
+            <th class="th-nama">Nama</th>
+            <% months.forEach((m) => { %>
+              <th class="th-month"><%= m %></th>
+            <% }); %>
+            <th class="th-total">Total Uang Kas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% rows.forEach((r) => { %>
+            <tr class="kas-row" 
+                data-username="<%= r.username %>" 
+                data-name="<%= r.name.toLowerCase() %>"
+                data-paid-count="<%= r.paidCount %>"
+                data-paid-current="<%= r.months[stats.currentMonthName]?.isPaid ? 'true' : 'false' %>">
+              
+              <!-- NO. (Sticky) -->
+              <td class="col-no"><%= r.no %></td>
+
+              <!-- Nama (Sticky) -->
+              <td class="col-name">
+                <div style="font-weight:600; color:#0f172a;"><%= r.name %></div>
+                <div style="font-size:11px; color:#64748b; margin-top:1px;">
+                  <code>@<%= r.username %></code> • <span class="badge badge-<%= r.role %>" style="font-size:10px; padding:1px 6px;"><%= r.jabatan %></span>
+                </div>
+              </td>
+
+              <!-- 12 Bulan Pembayaran -->
+              <% months.forEach((m) => { 
+                const isPaid = r.months[m]?.isPaid;
+              %>
+                <td class="col-month">
+                  <button 
+                    type="button"
+                    class="kas-chk-btn <%= isPaid ? 'is-checked' : '' %>"
+                    <%= canEdit ? '' : 'disabled' %>
+                    data-user-id="<%= r.userId %>"
+                    data-username="<%= r.username %>"
+                    data-name="<%= r.name %>"
+                    data-month="<%= m %>"
+                    data-is-paid="<%= isPaid ? 'true' : 'false' %>"
+                    title="<%= canEdit ? (isPaid ? 'Klik untuk membatalkan validasi ' + m : 'Klik untuk memvalidasi kas ' + m) : 'Hanya Bendahara & SuperAdmin yang dapat mengubah kas' %>"
+                    onclick="handleKasToggle(this)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                  </button>
+                </td>
+              <% }); %>
+
+              <!-- Total Uang Kas -->
+              <td class="col-total <%= r.paidCount === 12 ? 'is-lunas' : '' %>" id="row-total-<%= r.username %>">
+                <%= fmtRupiah(r.totalAmount) %>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+        <tfoot>
+          <tr style="background:#f1f5f9; font-weight:700;">
+            <td colspan="2" style="text-align:right; padding:12px 16px; color:#0f172a; font-size:13.5px;">
+              Total Keseluruhan Kas Terkumpul:
+            </td>
+            <td colspan="<%= months.length %>" style="text-align:center; color:#64748b; font-size:12px;">
+              (<%= stats.totalMembers %> Anggota • <%= period %>)
+            </td>
+            <td class="col-total" style="font-size:15px; color:#059669; font-weight:800; background:#ecfdf5; padding:12px 14px;" id="footer-grand-total">
+              <%= fmtRupiah(stats.grandTotal) %>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- Floating Toast -->
+<div class="kas-toast" id="kasToast">
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="kasToastMsg">Status kas berhasil diperbarui</span>
+</div>
+
+<script>
+  const CSRF_TOKEN = '<%= csrfToken %>';
+  const CAN_EDIT = <%= canEdit ? 'true' : 'false' %>;
+  let activeFilter = 'all';
+
+  function showToast(msg, isSuccess = true) {
+    const toast = document.getElementById('kasToast');
+    const msgEl = document.getElementById('kasToastMsg');
+    msgEl.textContent = msg;
+    toast.querySelector('svg').setAttribute('stroke', isSuccess ? '#10b981' : '#f87171');
+    toast.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2800);
+  }
+
+  async function handleKasToggle(btn) {
+    if (!CAN_EDIT) {
+      showToast('Akses ditolak: Hanya Bendahara & SuperAdmin yang dapat memvalidasi kas.', false);
+      return;
+    }
+
+    const userId = btn.getAttribute('data-user-id');
+    const username = btn.getAttribute('data-username');
+    const name = btn.getAttribute('data-name');
+    const month = btn.getAttribute('data-month');
+    const currentPaid = btn.getAttribute('data-is-paid') === 'true';
+    const nextPaid = !currentPaid;
+
+    // Optimistic UI update
+    btn.classList.toggle('is-checked', nextPaid);
+    btn.setAttribute('data-is-paid', nextPaid ? 'true' : 'false');
+    btn.disabled = true;
+
+    try {
+      const res = await fetch('/keuangan/toggle', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          _csrf: CSRF_TOKEN,
+          userId,
+          username,
+          monthName: month,
+          isPaid: nextPaid,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Gagal mengubah status');
+      }
+
+      // Update total cell for this row
+      const rowTotalEl = document.getElementById(`row-total-${username}`);
+      if (rowTotalEl) {
+        rowTotalEl.textContent = data.formattedUserTotal;
+        if (data.userPaidCount === 12) {
+          rowTotalEl.classList.add('is-lunas');
+        } else {
+          rowTotalEl.classList.remove('is-lunas');
+        }
+      }
+
+      // Update row data attributes
+      const rowEl = btn.closest('tr');
+      if (rowEl) {
+        rowEl.setAttribute('data-paid-count', data.userPaidCount);
+        if (month === '<%= stats.currentMonthName %>') {
+          rowEl.setAttribute('data-paid-current', nextPaid ? 'true' : 'false');
+        }
+      }
+
+      // Update grand totals
+      const grandTotalStat = document.getElementById('stat-grand-total');
+      const footerGrandTotal = document.getElementById('footer-grand-total');
+      if (grandTotalStat) grandTotalStat.textContent = data.formattedGrandTotal;
+      if (footerGrandTotal) footerGrandTotal.textContent = data.formattedGrandTotal;
+
+      // Recalculate quick stats
+      recalculateStats();
+
+      showToast(`Kas ${name} (${month}) berhasil divalidasi: ${nextPaid ? 'Lunas' : 'Belum Bayar'}`);
+    } catch (err) {
+      console.error(err);
+      // Rollback UI
+      btn.classList.toggle('is-checked', currentPaid);
+      btn.setAttribute('data-is-paid', currentPaid ? 'true' : 'false');
+      showToast('Gagal memvalidasi pembayaran: ' + err.message, false);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function recalculateStats() {
+    const rows = document.querySelectorAll('.kas-row');
+    let lunas = 0;
+    let paidCurrent = 0;
+    rows.forEach((r) => {
+      const count = parseInt(r.getAttribute('data-paid-count') || '0', 10);
+      if (count === 12) lunas++;
+      if (r.getAttribute('data-paid-current') === 'true') paidCurrent++;
+    });
+
+    const lunasStat = document.getElementById('stat-lunas-count');
+    if (lunasStat) {
+      lunasStat.innerHTML = `${lunas} <span style="font-size:13px; font-weight:400; color:var(--text-3);">anggota</span>`;
+    }
+
+    const currentMonthPaidStat = document.getElementById('stat-month-paid');
+    if (currentMonthPaidStat) {
+      currentMonthPaidStat.innerHTML = `${paidCurrent} <span style="font-size:13px; font-weight:400; color:var(--text-3);">/ ${rows.length} orang</span>`;
+    }
+  }
+
+  function setFilter(type, btn) {
+    activeFilter = type;
+    document.querySelectorAll('.kas-filter-pill').forEach((p) => p.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    filterKasTable();
+  }
+
+  function filterKasTable() {
+    const query = (document.getElementById('kasSearchInput')?.value || '').trim().toLowerCase();
+    const rows = document.querySelectorAll('.kas-row');
+
+    rows.forEach((row) => {
+      const name = row.getAttribute('data-name') || '';
+      const username = row.getAttribute('data-username') || '';
+      const paidCount = parseInt(row.getAttribute('data-paid-count') || '0', 10);
+      const isPaidCurrent = row.getAttribute('data-paid-current') === 'true';
+
+      const matchQuery = !query || name.includes(query) || username.includes(query);
+
+      let matchFilter = true;
+      if (activeFilter === 'lunas') {
+        matchFilter = paidCount === 12;
+      } else if (activeFilter === 'paid-now') {
+        matchFilter = isPaidCurrent;
+      } else if (activeFilter === 'unpaid-now') {
+        matchFilter = !isPaidCurrent;
+      }
+
+      row.style.display = matchQuery && matchFilter ? '' : 'none';
+    });
+  }
+</script>
+
+<%- include('../partials/footer') %>

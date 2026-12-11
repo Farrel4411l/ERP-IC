@@ -1,0 +1,160 @@
+{
+  "period": "2026/2027",
+  "monthlyAmount": 20000,
+  "months": [
+    "November",
+    "Desember",
+    "Januari",
+    "Februari",
+    "Maret",
+    "April",
+    "Mei",
+    "Juni",
+    "Juli",
+    "Agustus",
+    "September",
+    "Oktober"
+  ],
+  "records": {
+    "chelsea": [
+      "November",
+      "Desember",
+      "Januari",
+      "Februari",
+      "Maret",
+      "April",
+      "Mei",
+      "Juni",
+      "Juli",
+      "Agustus",
+      "September",
+      "Oktober"
+    ],
+    "cynthia": [
+      "November"
+    ],
+    "ivandi": [
+      "November",
+      "Desember",
+      "Januari",
+      "Februari",
+      "Maret",
+      "April",
+      "Mei",
+      "Juni",
+      "Juli",
+      "Agustus",
+      "September",
+      "Oktober"
+    ],
+    "sandra": [],
+    "immanuel": [],
+    "hansen": [],
+    "chiqueta": [
+      "November",
+      "Desember",
+      "Januari",
+      "Februari",
+      "Maret",
+      "April",
+      "Mei",
+      "Juni",
+      "Juli",
+      "Agustus",
+      "September",
+      "Oktober"
+    ],
+    "syathir": [
+      "November"
+    ],
+    "ventanalius": [],
+    "nathanael": [
+      "November",
+      "Desember"
+    ],
+    "neva": [],
+    "alviant": [],
+    "justin": [],
+    "davina": [],
+    "tanisha": [],
+    "fievela": [
+      "November"
+    ],
+    "nazhwa": [],
+    "tengku": [
+      "November"
+    ],
+    "rafa": [
+      "November"
+    ],
+    "grace": [
+      "November",
+      "Desember",
+      "Januari",
+      "Februari",
+      "Maret",
+      "April",
+      "Mei",
+      "Juni",
+      "Juli",
+      "Agustus",
+      "September",
+      "Oktober"
+    ],
+    "marchenko": [],
+    "melvin": [],
+    "farrel": [
+      "November",
+      "Desember",
+      "Januari",
+      "Februari",
+      "Maret",
+      "April",
+      "Mei",
+      "Juni",
+      "Juli",
+      "Agustus",
+      "September",
+      "Oktober"
+    ],
+    "handra": [],
+    "benedict": [
+      "November"
+    ],
+    "aldo": [
+      "November",
+      "Desember",
+      "Januari",
+      "Februari",
+      "Maret",
+      "April",
+      "Mei",
+      "Juni",
+      "Juli",
+      "Agustus",
+      "September",
+      "Oktober"
+    ],
+    "yulia": [
+      "November",
+      "Desember",
+      "Januari",
+      "Februari",
+      "Maret",
+      "April",
+      "Mei",
+      "Juni",
+      "Juli",
+      "Agustus",
+      "September",
+      "Oktober"
+    ],
+    "darrien": [],
+    "natashia": [
+      "November"
+    ],
+    "dylan": [
+      "November"
+    ]
+  }
+}
